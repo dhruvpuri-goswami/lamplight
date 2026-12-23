@@ -1,16 +1,21 @@
 # Lamplight
 
-A vintage typewriter for journals, notes, essays and letters. You type at a 3D desk at night, and finished pages fold themselves into an archive.
+Write by lighthouse light. Every page you finish floats out to sea as a paper lantern, and any page can be saved as a PDF.
 
 **[Open Lamplight](https://dhruvpuri-goswami.github.io/lamplight/)**
 
-[![The Lamplight desk](preview.png)](https://dhruvpuri-goswami.github.io/lamplight/)
+[![A striped lighthouse at dusk with paper lanterns floating on the sea](preview.png)](https://dhruvpuri-goswami.github.io/lamplight/)
 
-## What it does
+Made by [Dhruvpuri Goswami](https://github.com/dhruvpuri-goswami).
 
-- A moving sheet, uneven ink, key clacks and a margin bell
-- A searchable archive you can filter by type
-- PDF download of one page or the whole archive, on typewriter, essay or notebook paper
+## What you can do
+
+- Write journals, notes, essays and letters. The lamp throws sparks as you type, and each word plays its own note.
+- Open a page by clicking its lantern. The colour shows the type of page.
+- Drag to look around, scroll to zoom, and click the sea, the sky or the boat.
+- Switch between dusk, clear night, rain and snow.
+- Search your pages, and watch the matching lanterns stay lit.
+- Download one page or all of them as a PDF, on four kinds of paper.
 
 Start a line with `#` for a heading, `-` for a bullet, `[ ]` or `[x]` for a task, or `>` for a quote.
 
@@ -35,15 +40,13 @@ Then open http://localhost:8000.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page structure and styles |
-| `scene.js` | The 3D desk and its animations |
-| `app.js` | Typing, sound, saving and the archive |
+| `scene.js` | The lighthouse, sea, weather and lanterns |
+| `app.js` | Writing, sound, saving and search |
 | `pdf.js` | Page layout, preview and PDF export |
 
 ## Credits
 
-Inspired by [a reel by @anshmehra.in](https://www.instagram.com/reel/DhRvnBNuxUN/). The code and artwork here are original. Built with [Claude Code](https://claude.com/claude-code).
-
-Uses [three.js](https://threejs.org), [jsPDF](https://github.com/parallax/jsPDF), and the Special Elite, Courier Prime, EB Garamond and Kalam fonts.
+Built with [Claude Code](https://claude.com/claude-code), [three.js](https://threejs.org) and [jsPDF](https://github.com/parallax/jsPDF). The first version was inspired by [a reel by @anshmehra.in](https://www.instagram.com/reel/DhRvnBNuxUN/).
 
 ## License
 

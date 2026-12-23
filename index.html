@@ -1,110 +1,92 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Lamplight</title>
-<meta name="description" content="A vintage typewriter for journals, notes, essays and letters. Type at a 3D desk at night, then download your pages as a PDF.">
+<!--meta--><meta name="description" content="Write by lighthouse light. Every page you finish floats out to sea as a paper lantern, and any page can be saved as a PDF.">
 <meta property="og:title" content="Lamplight">
-<meta property="og:description" content="A vintage typewriter for journals, notes, essays and letters. Type at a 3D desk at night, then download your pages as a PDF.">
+<meta property="og:description" content="Write by lighthouse light. Every page you finish floats out to sea as a paper lantern, and any page can be saved as a PDF.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dhruvpuri-goswami.github.io/lamplight/">
 <meta property="og:image" content="https://dhruvpuri-goswami.github.io/lamplight/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="A black typewriter on a wooden desk under a green lamp">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="A striped lighthouse at dusk with paper lanterns floating on the sea">
+<meta name="twitter:card" content="summary_large_image"><!--/meta-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;600&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Special+Elite&family=Young+Serif&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#120c08;--ink:#f4e6cc;--paper:#e9dabb;--type:#241a14;--red:#b3261e;--lamp:#ffd891;--h:100vh}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#fff4e2;--glass:#1c1a45e6;--line:#ffffff3d;--lamp:#ffd07a;--coral:#e2513f;--paper:#fdf4e1;--type:#2a2140;--kind:#b86a00;--h:100vh}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Courier Prime",Courier,monospace;overflow:hidden}
-button,input{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 16px;border:1px solid #f4e6cc66;border-radius:4px;background:#1c120be0;cursor:pointer}
-button:hover{background:#3a2616;border-color:var(--lamp)}
-:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-h1,h2{font-family:"Special Elite","Courier Prime",monospace;font-weight:400;line-height:1.05;margin:0}
-#night{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0a0604d9,#0a060400 26%),radial-gradient(ellipse at 45% 60%,#0000 45%,#060302b8 100%)}
-#desk h1{position:fixed;top:max(22px,3.5vh);left:0;right:0;text-align:center;font-size:clamp(34px,5vw,52px);text-shadow:0 2px 14px #000;pointer-events:none}
-#tags button{position:fixed;transform:translate(-50%,0);white-space:nowrap;box-shadow:0 4px 14px #000a}
-#status{position:fixed;left:16px;bottom:12px;margin:0;font-size:14px;text-shadow:0 1px 4px #000;max-width:calc(100% - 170px)}
-#src{position:fixed;right:16px;bottom:0;padding:11px 0;font-size:14px;color:var(--ink);text-shadow:0 1px 4px #000}
-#status{pointer-events:none}
-.sound{position:fixed;top:16px;right:16px;z-index:6}
-@media(max-width:720px){#tags{position:fixed;inset:auto 16px 48px;display:flex;gap:10px}#tags button{position:static;transform:none;flex:1;padding-inline:8px}#desk h1{top:76px}}
+body{margin:0;background:#4b3270;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;background:var(--glass);cursor:pointer}
+button:hover,select:hover{border-color:var(--lamp)}button:disabled{opacity:.55;cursor:default}
+option{background:#1c1a45;color:var(--ink)}
+.go{background:var(--lamp);border-color:var(--lamp);color:#2a1a3e;font-weight:600}.go:hover{background:#ffe2a8}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+#home{position:fixed;inset:0;pointer-events:none;transition:opacity .5s}#home>*{pointer-events:auto}#home.off{opacity:0;visibility:hidden}
+#name{position:absolute;left:clamp(16px,4vw,48px);top:clamp(18px,4vh,40px);max-width:330px;pointer-events:none!important;text-shadow:0 1px 14px #1f1a5290}
+#name h1{font-size:clamp(38px,5vw,52px)}#name p{margin:10px 0 0;font-size:17px;line-height:1.4}
+#sky{position:absolute;right:clamp(16px,4vw,48px);top:clamp(18px,4vh,40px);display:flex;gap:8px}
+#acts{position:absolute;left:clamp(16px,4vw,48px);top:clamp(180px,27vh,230px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;pointer-events:none!important}#acts button{pointer-events:auto;padding:12px 24px;font-size:17px;border-radius:28px;min-height:54px}
+#foot{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:0;height:44px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;text-shadow:0 1px 6px #1b2250;pointer-events:none!important}#foot *{margin:0}#foot a{pointer-events:auto;padding:12px 0;white-space:nowrap}
+#tip{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,calc(-100% - 18px));background:var(--paper);color:var(--type);padding:8px 14px;border-radius:8px;font-size:15px;max-width:260px;line-height:1.3}#tip b{display:block;font-weight:600}
+@media(max-width:720px){#name{top:72px}#name p{font-size:16px}#sky{left:16px;top:14px;justify-content:space-between}#acts{left:0;right:0;top:auto;bottom:56px;flex-direction:row;justify-content:center}}
 
-#write{position:fixed;inset:0;overflow:hidden;background:#1b120c;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
-#write.on{opacity:1;pointer-events:auto}
-#sheet{position:absolute;left:0;top:0;width:920px;min-height:2000px;color:var(--type);background:var(--paper);will-change:transform;transition:transform .07s linear;
- background-image:radial-gradient(circle at 15% 4%,#a8814a40,transparent 260px),radial-gradient(circle at 92% 13%,#8d683433,transparent 220px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
-#sheet.ret{transition:transform .38s cubic-bezier(.3,.8,.4,1)}
-#head{height:270px;padding:44px 90px 0;position:relative;text-align:center}
-#head b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 90px;font:400 28px/1.1 "Special Elite",monospace}
-#head p{margin:4px 0 20px;font-size:15px}
-#head hr{border:0;border-top:3px double var(--type);margin:0 0 26px}
-#head div{display:flex;justify-content:space-between;font-size:18px}
-#head i{position:absolute;right:70px;top:46px;font:400 24px/1 "Special Elite",monospace;color:var(--red);border:3px solid;padding:9px 10px 4px;transform:rotate(-8deg);opacity:.75}
-#lines{padding:0 100px;font:400 22px/38px "Special Elite","Courier Prime",monospace;white-space:pre}
-#lines div{height:38px}
-#lines span{display:inline-block;min-width:.56em;text-align:center}
-#dim{position:absolute;left:0;right:0;top:0;height:calc(var(--h)*.62);pointer-events:none;background:conic-gradient(from -90deg at 50% 100%,#1a0f0790 0,#1a0f0770 18deg,#ffe9b01f 48deg,#fff0c438 90deg,#ffe9b01f 132deg,#1a0f0770 162deg,#1a0f0790 180deg)}
-#platen{position:absolute;left:0;right:0;top:calc(var(--h)*.62);bottom:0;background:linear-gradient(#060403 0,#3a302a 12px,#1d1713 44px,#0b0807 110px,#17100b 111px,#0d0805);box-shadow:0 -5px 14px #0009}
-#guide{position:absolute;left:50%;top:calc(var(--h)*.62 - 9px);width:58px;height:20px;margin-left:-29px;border-radius:10px 10px 4px 4px;background:linear-gradient(#fff3c9,#c9953f 55%,#6e4915);box-shadow:0 0 34px #ffdc8d}
-#guide:after{content:"";position:absolute;left:27px;top:20px;width:4px;height:36px;background:linear-gradient(#cfc8bd,#4c443c);transform-origin:50% 100%}
-#guide.hit:after{animation:hit .09s}
-@keyframes hit{50%{transform:translateY(-12px) scaleY(1.5)}}
-#pad{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:0;resize:none;border:0;font-size:16px;cursor:text}
-#bar{position:absolute;left:16px;top:16px;z-index:2}
-#count{position:absolute;left:0;right:0;top:calc(var(--h) - 40px);text-align:center;font-size:15px;color:#d9c6a5;pointer-events:none;margin:0}
+#page{position:fixed;z-index:4;right:clamp(16px,4vw,56px);top:20px;height:calc(var(--h) - 40px);width:min(660px,56vw);display:flex;flex-direction:column;background:var(--paper);color:var(--type);border-radius:6px;box-shadow:0 24px 70px #0d0b2ba6;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(40px) rotate(1.2deg);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.3,1),visibility 0s .4s}
+#page.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.3,1)}
+#page.gone{transform:translate(-42vw,-30vh) rotate(-14deg) scale(.04);opacity:0;transition:transform .8s cubic-bezier(.6,0,.8,.4),opacity .25s .6s,visibility 0s .85s}
+#page button,#page select{background:#2a21400f;border-color:#2a214038;color:var(--type)}#page button:hover{background:#2a21401f;border-color:var(--type)}#page .go{background:var(--type);color:var(--paper);border-color:var(--type)}#page .go:hover{background:#463a66}
+#page :focus-visible{outline-color:#7a4b00}
+#top{display:flex;gap:8px;padding:14px 18px;align-items:center;border-bottom:1px solid #2a214026}#top .go{margin-left:auto;white-space:nowrap}
+#title{margin:22px clamp(18px,5vw,48px) 0;padding:0;border:0;background:none;font:400 32px/1.2 "Young Serif",Georgia,serif;outline-offset:6px}
+#title::placeholder,#pad::placeholder{color:#2a21408c}
+#when{margin:6px clamp(18px,5vw,48px) 0;font-size:15px;color:#5d5275}
+#wrap{position:relative;flex:1;margin-top:10px;overflow:hidden}
+#glow{position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(#ffc04d9e,#ffc04d3d 42%,#ffc04d00 70%);pointer-events:none;transition:transform .12s ease-out;opacity:.75}
+#glow.hit{animation:hit .3s}@keyframes hit{30%{opacity:1}}
+#pad,#ghost{position:absolute;inset:0;width:100%;height:100%;padding:12px clamp(18px,5vw,48px) 90px;border:0;margin:0;background:none;resize:none;font:19px/1.75 Literata,Georgia,serif;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#2a214040 transparent}
+#pad{outline:none;caret-color:#b34700}#ghost{visibility:hidden;pointer-events:none}
+#tools{display:flex;gap:6px;padding:10px 18px;border-top:1px solid #2a214026;align-items:center;flex-wrap:wrap}#tools button{padding:6px 13px}
+#count{font-size:14px;margin:0 0 0 auto;color:#5d5275;text-align:right}
+@media(max-width:820px){#page{left:0;right:0;width:auto;top:18vh;height:calc(var(--h) - 18vh);border-radius:14px 14px 0 0}#page.gone{transform:translate(0,-50vh) scale(.04)}#title{font-size:26px;margin-top:14px}#pad,#ghost{font-size:18px}#top,#tools{padding:8px 12px}#top{gap:6px}#top>*{padding-inline:12px}#count{width:100%;text-align:left}}
+@media(max-width:820px) and (max-height:520px){#page{top:0;height:var(--h)}}
 
-dialog{color:var(--ink);background:#21150d;border:1px solid #6d4b2c;border-radius:6px;padding:0;width:min(1080px,calc(100% - 24px));height:min(780px,calc(100% - 24px));max-width:none;max-height:none;box-shadow:0 30px 90px #000}
-dialog::backdrop{background:#080402bf}
-dialog[open]{display:flex;flex-direction:column}
-dialog header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:18px 20px;border-bottom:1px solid #6d4b2c}
-dialog h2{font-size:32px;margin-right:auto;padding-top:6px}
-#q{height:44px;width:min(280px,100%);padding:0 12px;background:#120b06;border:1px solid #8a6540;border-radius:4px;font-size:16px}
-#cards{overflow-y:auto;flex:1;padding:22px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px;align-content:start}
-#cards button{position:relative;text-align:left;height:178px;padding:14px 16px;color:var(--type);background:#dfc89b;border:0;border-radius:2px;box-shadow:0 5px 12px #0008;display:flex;flex-direction:column;overflow:hidden}
-#cards button:hover{background:#efdcb4}
-#cards small{font-size:14px;display:flex;justify-content:space-between;border-bottom:1px solid #6b4a2b;padding-bottom:6px;margin-bottom:10px}
-#cards strong{font:400 20px/1.25 "Special Elite",monospace;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#cards em{position:absolute;right:14px;bottom:12px;font:400 15px/1 "Special Elite",monospace;color:var(--red);border:2px solid;padding:6px 7px 2px;transform:rotate(-4deg)}
-#none{grid-column:1/-1;text-align:center;padding:12vh 10px;font-size:18px;margin:0}
-#text{overflow-y:auto;flex:1;margin:0;padding:34px max(24px,8%);background:var(--paper);color:var(--type);font:18px/1.8 "Courier Prime",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-#cards small span+span{text-align:right}
-#cards p{margin:6px 0 0;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;padding-right:90px}
-.go{background:var(--lamp);color:#241a14;border-color:var(--lamp);font-weight:700}.go:hover{background:#ffe7b8}.go:disabled{opacity:.6;cursor:wait}
-label{display:block;font-size:15px}label>input:not([type=radio]),select{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;background:#120b06;border:1px solid #8a6540;border-radius:4px;font:16px "Courier Prime",monospace;color:var(--ink)}
+#all{position:fixed;z-index:5;right:0;top:0;bottom:0;width:min(430px,100%);background:#1c1a45f5;border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .35s,visibility 0s .35s}#all.on{transform:none;visibility:visible;transition:transform .35s}
+#all header,dialog header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:18px 20px 12px}#all h2,dialog h2{font-size:32px;margin-right:auto}
+#q,label>input:not([type=radio]){width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#0f0d2e;font-size:16px}#all>.row{padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:10px}#all>.row>:not(#q){flex:1}
+#cards{flex:1;overflow-y:auto;padding:4px 20px 24px;display:grid;gap:10px;align-content:start}
+#cards button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;border-radius:10px;padding:12px 14px;background:#ffffff14}#cards i{grid-row:span 2;width:22px;height:30px;border-radius:3px;background:linear-gradient(#fff0,#fff9),var(--c);box-shadow:0 0 18px var(--c)}#cards b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cards span{font-size:14px;color:#d9d2ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#none{padding:40px 10px;text-align:center;font-size:17px;margin:0}
+
+dialog{color:var(--ink);background:#1c1a45;border:1px solid var(--line);border-radius:12px;padding:0;width:min(1080px,calc(100% - 24px));height:min(800px,calc(100% - 24px));max-width:none;max-height:none;overflow:hidden}
+dialog::backdrop{background:#0d0b2bcc}dialog[open]{display:flex;flex-direction:column}
+label{display:block;font-size:15px}label>input:not([type=radio]),label>select{display:block;margin-top:5px;width:100%;border-radius:8px}
 fieldset{border:0;margin:0;padding:0}legend{padding:0 0 6px;font-size:15px}
-.pick{display:grid;gap:10px}.pick label{display:flex;gap:12px;align-items:center;min-height:44px;padding:10px 12px;border:1px solid #8a6540;border-radius:4px;cursor:pointer;line-height:1.3}.pick label:has(:checked){background:#4a2f19;border-color:var(--lamp)}.pick label:has(:focus-visible){outline:2px solid var(--lamp);outline-offset:2px}.pick input{accent-color:var(--lamp);width:18px;height:18px;flex:none;margin:0}.pick b{display:block}
-#start{height:fit-content;width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px)}#start form{padding:20px;display:grid;gap:18px;overflow-y:auto}#start .pick{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}#start p{margin:0;font-size:15px;color:#d9c6a5}
-#kinds{height:44px;width:auto;margin:0}
-#pdf .two{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}#ctl{padding:20px;display:grid;gap:18px;align-content:start;overflow-y:auto}#ctl p{margin:0;font-size:15px}
-#prev{background:#0d0805;overflow-y:auto;padding:24px;display:grid;gap:24px;justify-items:center;align-content:start}#prev canvas{width:100%;max-width:560px;height:auto;box-shadow:0 8px 28px #000}
+.pick{display:grid;gap:8px}.pick label{display:flex;gap:12px;align-items:center;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;line-height:1.3}.pick label:has(:checked){background:#ffffff1f;border-color:var(--lamp)}.pick label:has(:focus-visible){outline:3px solid var(--lamp)}.pick input{accent-color:var(--lamp);width:18px;height:18px;flex:none;margin:0}.pick b{display:block;font-weight:600}
+#pdf .two{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}#ctl{padding:8px 20px 20px;display:grid;gap:16px;align-content:start;overflow-y:auto}#ctl p{margin:0;font-size:15px}
+#prev{background:#0d0b2b;overflow-y:auto;padding:24px;display:grid;gap:24px;justify-items:center;align-content:start}#prev canvas{width:100%;max-width:560px;height:auto}
 @media(max-width:720px){#pdf .two{display:block;overflow-y:auto}#ctl,#prev{overflow:visible}#prev{padding:16px}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);color:var(--type);padding:8px 8px 8px 18px;border-radius:4px;display:flex;gap:14px;align-items:center;z-index:9;box-shadow:0 8px 24px #000a}
-#toast button{color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:124px;transform:translateX(-50%);background:var(--paper);color:var(--type);padding:6px 6px 6px 18px;border-radius:26px;display:flex;gap:14px;align-items:center;z-index:9;white-space:nowrap}#toast span{padding:9px 12px 9px 0}#toast button{background:var(--type);color:var(--paper)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="night"></div><main id="desk"><h1>Lamplight</h1>
-<div id="tags"><button id="new">Start a new page</button><button id="arch">Archive (0)</button></div>
-<a id="src" href="https://github.com/dhruvpuri-goswami/lamplight" target="_blank" rel="noopener">View on GitHub</a>
-<p id="status" role="status">Opening your journal…</p></main>
-<button class="sound" id="snd" aria-pressed="true">Sound on</button>
-<section id="write" aria-label="Typewriter" inert>
-<div id="sheet"><div id="head"><b id="stitle"></b><p id="skind"></p><i>PRIVATE</i><hr><div><span id="no"></span><span id="date"></span></div></div><div id="lines" aria-hidden="true"></div></div>
-<div id="dim"></div><div id="platen"></div><div id="guide"></div>
-<textarea id="pad" aria-label="Type your journal entry" autocapitalize="sentences" spellcheck="false"></textarea>
-<div id="bar"><button id="file">File this page</button> <button id="topdf">PDF</button></div><p id="count"></p></section>
-<dialog id="archive" aria-labelledby="ah"><header><h2 id="ah">Archive</h2><input id="q" type="search" placeholder="Search your pages" aria-label="Search your pages"><select id="kinds" aria-label="Show"><option value="">All types</option><option value="journal">Journal</option><option value="notes">Notes</option><option value="essay">Essays</option><option value="letter">Letters</option></select><button id="allpdf">Download all</button><button data-close>Close</button></header><div id="cards"></div></dialog>
-<dialog id="reader" aria-labelledby="rh"><header><h2 id="rh"></h2><button id="more">Continue typing</button><button id="rpdf" class="go">Download PDF</button><button id="ren">Title and type</button><button id="copy">Copy text</button><button id="del">Delete</button><button data-close>Close</button></header><p id="text" tabindex="0"></p></dialog>
-<dialog id="start" aria-labelledby="sh"><header><h2 id="sh">New page</h2><button data-close type="button">Cancel</button></header><form id="sform"><label>Title (optional)<input id="nt" maxlength="120" autocomplete="off"></label>
-<fieldset><legend>What are you writing?</legend><div class="pick"><label><input type="radio" name="kind" id="k1" value="journal" checked><span><b>Journal</b>Today, in your words</span></label><label><input type="radio" name="kind" id="k2" value="notes"><span><b>Notes</b>Lists, tasks, ideas</span></label><label><input type="radio" name="kind" id="k3" value="essay"><span><b>Essay</b>A longer, finished piece</span></label><label><input type="radio" name="kind" id="k4" value="letter"><span><b>Letter</b>Written to someone</span></label></div></fieldset>
-<p>To shape the PDF, start a line with # for a heading, - for a bullet, [ ] or [x] for a task, or &gt; for a quote.</p><button class="go" id="sgo">Start typing</button></form></dialog>
-<dialog id="pdf" aria-labelledby="ph"><header><h2 id="ph">Download as PDF</h2><button id="pgo" class="go">Download</button><button data-close>Close</button></header><div class="two"><div id="ctl">
+<main id="home"><div id="name"><h1>Lamplight</h1><p id="hint">Write something. When you finish, it floats out to sea as a lantern.</p></div>
+<div id="sky"><select id="mood" aria-label="Weather"><option value="dusk">Dusk</option><option value="night">Clear night</option><option value="rain">Rain</option><option value="snow">Snow</option></select><button id="snd" aria-pressed="true">Sound on</button></div>
+<div id="acts"><button id="new" class="go">Write a page</button><button id="arch">All pages (0)</button></div>
+<div id="foot"><p id="status" role="status">Opening your pages…</p><!--src--><a href="https://github.com/dhruvpuri-goswami/lamplight" target="_blank" rel="noopener">View on GitHub</a><!--/src--></div></main>
+<div id="tip" hidden><b></b><span></span></div>
+<section id="page" aria-label="Your page" inert>
+<div id="top"><select id="kind" aria-label="Type of page"><option value="journal">Journal</option><option value="notes">Notes</option><option value="essay">Essay</option><option value="letter">Letter</option></select><button id="topdf">PDF</button><button id="del">Delete</button><button id="done" class="go">Set it afloat</button></div>
+<input id="title" maxlength="120" placeholder="Title (optional)" aria-label="Title" autocomplete="off"><p id="when"></p>
+<div id="wrap"><div id="glow"></div><div id="ghost" aria-hidden="true"></div><textarea id="pad" aria-label="Your writing" placeholder="Start writing. Every word plays a note." autocapitalize="sentences"></textarea></div>
+<div id="tools"><button data-m="# " aria-label="Heading">Heading</button><button data-m="- " aria-label="Bullet">Bullet</button><button data-m="[ ] " aria-label="Task">Task</button><button data-m="&gt; " aria-label="Quote">Quote</button><p id="count" role="status"></p></div></section>
+<aside id="all" aria-label="All pages" inert><header><h2>All pages</h2><button id="shut">Close</button></header><div class="row"><input id="q" type="search" placeholder="Search your pages" aria-label="Search your pages"><select id="kinds" aria-label="Show"><option value="">All types</option><option value="journal">Journal</option><option value="notes">Notes</option><option value="essay">Essays</option><option value="letter">Letters</option></select><button id="allpdf">Download all</button></div><div id="cards"></div></aside>
+<dialog id="pdf" aria-labelledby="ph"><header><h2 id="ph">Download as PDF</h2><button id="pgo" class="go">Download</button><button id="pshut">Close</button></header><div class="two"><div id="ctl">
 <label id="ptl">Title<input id="ptitle" maxlength="120" autocomplete="off"></label><label>Your name (optional)<input id="pwho" maxlength="80" autocomplete="name"></label>
-<fieldset><legend>Paper</legend><div class="pick"><label><input type="radio" name="look" id="l1" value="typewriter" checked><span><b>Typewriter</b>Aged paper, uneven ink</span></label><label><input type="radio" name="look" id="l2" value="essay"><span><b>Printed essay</b>White page, book type</span></label><label><input type="radio" name="look" id="l3" value="notebook"><span><b>Notebook</b>Ruled lines, handwriting</span></label></div></fieldset>
+<fieldset><legend>Paper</legend><div class="pick"><label><input type="radio" name="look" id="l0" value="sea" checked><span><b>Lighthouse</b>Illustrated dusk header</span></label><label><input type="radio" name="look" id="l2" value="essay"><span><b>Printed essay</b>White page, book type</span></label><label><input type="radio" name="look" id="l3" value="notebook"><span><b>Notebook</b>Ruled lines, handwriting</span></label><label><input type="radio" name="look" id="l1" value="typewriter"><span><b>Typewriter</b>Aged paper, uneven ink</span></label></div></fieldset>
 <label>Page size<select id="psize"><option value="a4">A4</option><option value="letter">US Letter</option></select></label><p id="pmsg" role="status"></p></div><div id="prev"></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
