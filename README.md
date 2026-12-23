@@ -2,9 +2,9 @@
 
 Write by lighthouse light. Every page you finish floats out to sea as a paper lantern, and any page can be saved as a PDF.
 
-**[Open Lamplight](https://dhruvpuri-goswami.github.io/lamplight/)**
+**[Open Lamplight](https://lamplight.vilgex.com/)**
 
-[![A striped lighthouse at dusk with paper lanterns floating on the sea](preview.png)](https://dhruvpuri-goswami.github.io/lamplight/)
+[![A striped lighthouse at dusk with paper lanterns floating on the sea](preview.png)](https://lamplight.vilgex.com/)
 
 Made by [Dhruvpuri Goswami](https://github.com/dhruvpuri-goswami).
 
